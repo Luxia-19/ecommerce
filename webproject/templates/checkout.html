@@ -1,0 +1,209 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Shipping Details — EduCraft Supplies</title>
+  
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .payment-option-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .payment-option-card:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">✏️</span>
+        <span>EduCraft</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link ">Home</a></li>
+        <li><a href="products.html" class="nav-link ">All Products</a></li>
+        <li><a href="order.html" class="nav-link ">Cart</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="order.html" class="cart-button" title="View Shopping Cart">
+          <span>🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Staff Portal Access -->
+        <a href="admin-dashboard.html" class="staff-pill" title="Staff & Admin Portal">
+          <span class="staff-dot"></span>
+          <span>Staff Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 32px; padding-bottom: 64px;">
+    <div style="margin-bottom: 24px;">
+      <h1 style="font-size: 2rem; font-weight: 800;">Checkout & Shipping Information</h1>
+      <p class="text-sm text-muted">Complete your details to place your school materials order.</p>
+    </div>
+
+    <!-- Django Form Architecture:
+      <form method="POST" action="{% url 'checkout' %}" id="checkoutForm">
+        {% csrf_token %}
+        ...
+      </form>
+    -->
+    <form id="checkoutForm" class="cart-layout">
+      <!-- Left Column: Shipping & Contact Fields -->
+      <div class="summary-card" style="box-shadow: var(--shadow-sm);">
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 20px;">1. Customer & Delivery Address</h3>
+
+        <div class="form-group">
+          <label class="form-label" for="custName">Full Name *</label>
+          <input type="text" id="custName" class="form-control" placeholder="e.g. Dara Sovann" required value="Dara Sovann">
+        </div>
+
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label class="form-label" for="custEmail">Email Address *</label>
+            <input type="email" id="custEmail" class="form-control" placeholder="dara@school.edu" required value="dara.sovann@school.edu">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="custPhone">Phone Number *</label>
+            <input type="tel" id="custPhone" class="form-control" placeholder="+855 12 345 678" required value="+855 12 345 678">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="custAddress">Street Address / School Campus *</label>
+          <textarea id="custAddress" class="form-control" rows="3" placeholder="Street number, building, district, city" required>Building 3A, St 214, Daun Penh, Phnom Penh</textarea>
+        </div>
+
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin: 28px 0 16px;">2. Payment Method</h3>
+
+        <label class="payment-option-card">
+          <input type="radio" name="payment_method" value="Cash on Delivery" checked>
+          <div>
+            <div class="font-bold text-sm">💵 Cash on Delivery (COD)</div>
+            <div class="text-xs text-muted">Pay the courier upon parcel arrival at your school or home.</div>
+          </div>
+        </label>
+
+        <label class="payment-option-card">
+          <input type="radio" name="payment_method" value="Card / Digital Payment">
+          <div>
+            <div class="font-bold text-sm">💳 Bank Card / Digital Gateway (Simulated)</div>
+            <div class="text-xs text-muted">Instant payment authorization.</div>
+          </div>
+        </label>
+      </div>
+
+      <!-- Right Column: Order Review Sidebar -->
+      <div class="summary-card">
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;">Order Summary</h3>
+
+        <div id="checkoutSummaryItems" style="margin-bottom: 16px; max-height: 240px; overflow-y: auto;">
+          <!-- Loaded by app.js -->
+        </div>
+
+        <div class="summary-row">
+          <span>Subtotal:</span>
+          <span id="chkSubtotal" class="font-bold">$0.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Shipping:</span>
+          <span id="chkShipping" class="font-bold">$4.99</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Estimated Tax:</span>
+          <span id="chkTax" class="font-bold">$0.00</span>
+        </div>
+
+        <div class="summary-row total-row">
+          <span>Total to Pay:</span>
+          <span id="chkGrandTotal">$0.00</span>
+        </div>
+
+        <button type="submit" id="btnPlaceOrder" class="btn btn-primary btn-block btn-lg" style="margin-top: 24px;">
+          ✓ Confirm & Place Order Now
+        </button>
+
+        <div class="text-center text-xs text-muted" style="margin-top: 12px;">
+          By placing order, stock is atomically deducted from inventory.
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="color: #fff; margin-bottom: 12px;">
+            <span class="brand-icon">✏️</span>
+            <span>EduCraft Supplies</span>
+          </div>
+          <p class="text-sm" style="color: #94a3b8; max-width: 320px;">
+            Premium raw educational materials, stationery, paper products, and classroom essentials designed for students, teachers, and creators.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All 24 School Items</a></li>
+            <li><a href="order.html">Shopping Cart</a></li>
+            <li><a href="checkout.html">Direct Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=writing">Writing & Pencils</a></li>
+            <li><a href="products.html?category=paper">Paper & Notebooks</a></li>
+            <li><a href="products.html?category=art">Art & Drawing</a></li>
+            <li><a href="products.html?category=tools">Desk Tools</a></li>
+            <li><a href="products.html?category=geometry">Math & Geometry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Staff Admin</h4>
+          <ul class="footer-links">
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            <li><a href="admin-inventory.html">Stock & Price Editor</a></li>
+            <li><a href="admin-orders.html">Order State Machine</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EduCraft Supplies Storefront. Built for Django E-Commerce Architecture.</span>
+        <span>Local Stock Concurrency & Atomic Cart Session Enabled</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Checkout &amp; Delivery Information — EduCraft Supplies{% endblock %}
+
+{% block content %}
+<div style="padding-top: 24px; padding-bottom: 48px;">
+  <div style="margin-bottom: 24px;">
+    <h1 style="font-size: 2rem; font-weight: 800;">Checkout &amp; Shipping Information</h1>
+    <p class="text-sm text-muted">Complete your details to place your school materials order.</p>
+  </div>
+
+  <form method="post" class="cart-layout" id="checkoutForm">
+    {% csrf_token %}
+    <div class="summary-card" style="box-shadow: var(--shadow-sm);">
+      <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 20px;">1. Delivery Destination &amp; Contact</h3>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label class="form-label" for="id_full_name">Full Name *</label>
+        {{ form.full_name }}
+        {% if form.full_name.errors %}
+        <p style="color: var(--danger); font-size: 0.8rem; margin-top: 4px;">{{ form.full_name.errors|striptags }}</p>
+        {% endif %}
+      </div>
+
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+        <div class="form-group">
+          <label class="form-label" for="id_email">Email Address *</label>
+          {{ form.email }}
+          {% if form.email.errors %}
+          <p style="color: var(--danger); font-size: 0.8rem; margin-top: 4px;">{{ form.email.errors|striptags }}</p>
+          {% endif %}
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="id_phone">Phone Number *</label>
+          {{ form.phone }}
+          {% if form.phone.errors %}
+          <p style="color: var(--danger); font-size: 0.8rem; margin-top: 4px;">{{ form.phone.errors|striptags }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-bottom: 24px;">
+        <label class="form-label" for="id_address">Street Address / School Campus *</label>
+        {{ form.address }}
+        {% if form.address.errors %}
+        <p style="color: var(--danger); font-size: 0.8rem; margin-top: 4px;">{{ form.address.errors|striptags }}</p>
+        {% endif %}
+      </div>
+
+      <h3 style="font-size: 1.2rem; font-weight: 800; margin: 28px 0 16px;">2. Payment Method</h3>
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        {% for radio in form.payment_method %}
+        <label style="border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 18px; display: flex; align-items: center; gap: 12px; cursor: pointer; background: #fff;">
+          {{ radio.tag }}
+          <span style="font-weight: 700; font-size: 0.9rem;">{{ radio.choice_label }}</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <!-- Review Sidebar -->
+    <div class="summary-card">
+      <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;">Order Summary</h3>
+      <div style="margin-bottom: 16px; max-height: 240px; overflow-y: auto;">
+        {% for item in cart %}
+        <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.9rem;">
+          <span>{{ item.quantity }}x {{ item.product.name }}</span>
+          <span style="font-weight: 700;">${{ item.total_price }}</span>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="summary-row"><span>Subtotal:</span><span class="font-bold">${{ cart.get_total_price }}</span></div>
+      <div class="summary-row"><span>Shipping:</span><span class="font-bold" style="color: var(--success);">FREE</span></div>
+      <div class="summary-row total-row"><span>Total to Pay:</span><span>${{ cart.get_total_price }}</span></div>
+
+      <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 24px;">
+        ✓ Confirm &amp; Place Order Now
+      </button>
+    </div>
+  </form>
+</div>
+{% endblock %}

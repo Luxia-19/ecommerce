@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}All School Supplies &amp; Raw Materials — EduCraft{% endblock %}
+
+{% block content %}
+<div class="catalog-header-bar" style="padding: 24px 0 16px; border-bottom: 1px solid var(--border); margin-bottom: 24px;">
+  <div class="text-xs text-muted" style="margin-bottom: 6px;">
+    <a href="{% url 'ecommerce:home' %}">Home</a> &gt; <span>Catalog</span>
+  </div>
+  <h1 style="font-size: 2rem; font-weight: 800;">Complete Materials &amp; Supplies Catalog</h1>
+  <p class="text-muted text-sm">Browse our classroom stationery, drafting instruments, and educational craft materials.</p>
+</div>
+
+<div class="controls-bar" style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; background: #fff; padding: 16px 20px; border-radius: var(--radius-lg); border: 1px solid var(--border); margin-bottom: 24px;">
+  <form action="{% url 'ecommerce:product_list' %}" method="get" style="flex: 1; min-width: 260px;">
+    <input type="text" name="q" value="{{ query|default:'' }}" class="form-control" placeholder="🔍 Search by name, SKU, or keyword...">
+  </form>
+  <div class="flex items-center gap-3">
+    <span class="text-sm text-muted">{{ products.count }} items available</span>
+  </div>
+</div>
+
+<div class="category-filter-row">
+  <a href="{% url 'ecommerce:product_list' %}" class="category-pill {% if not category %}active{% endif %}">All Items</a>
+  {% for c in categories %}
+  <a href="{{ c.get_absolute_url }}" class="category-pill {% if category.slug == c.slug %}active{% endif %}">
+    {{ c.name }}
+  </a>
+  {% endfor %}
+</div>
+
+<div class="product-grid" id="catalogGrid">
+  {% for product in products %}
+  <div class="product-card">
+    <div class="product-card-image">
+      <span class="badge-stock {% if product.is_in_stock %}badge-in-stock{% else %}badge-out-of-stock{% endif %}">
+        {% if product.is_in_stock %}In Stock ({{ product.stock }}){% else %}Sold Out{% endif %}
+      </span>
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 140px; object-fit: contain;">
+      {% else %}
+      <div style="font-size: 4rem;">📦</div>
+      {% endif %}
+    </div>
+    <div class="product-card-body">
+      <span class="product-category-tag">{{ product.category.name }}</span>
+      <h3 class="product-card-title">
+        <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+      </h3>
+      <p class="product-card-desc">{{ product.description|truncatewords:14 }}</p>
+      <div class="product-card-footer">
+        <div class="product-price">${{ product.price }}</div>
+        {% if product.is_in_stock %}
+        <form action="{% url 'ecommerce:cart_add' product.id %}" method="post">
+          {% csrf_token %}
+          <input type="hidden" name="quantity" value="1">
+          <button type="submit" class="btn btn-primary btn-sm">🛒 Add</button>
+        </form>
+        {% else %}
+        <button disabled class="btn btn-sm" style="background: #cbd5e1; color: #64748b; cursor: not-allowed;">Sold Out</button>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; background: #fff; border-radius: var(--radius-lg); border: 1px dashed var(--border);">
+    <span style="font-size: 3rem;">🔍</span>
+    <h3 style="font-size: 1.25rem; font-weight: 700; margin-top: 12px;">No products found</h3>
+    <p class="text-muted" style="margin-top: 6px;">Try adjusting your search terms or clearing category filters.</p>
+    <a href="{% url 'ecommerce:product_list' %}" class="btn btn-primary" style="margin-top: 16px;">View All Supplies</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

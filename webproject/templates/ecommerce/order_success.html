@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Order #{{ order.id }} Confirmed — EduCraft Supplies{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto rounded-2xl border border-slate-200 p-8 text-center bg-white shadow-sm">
+    <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 font-extrabold text-2xl shadow-inner">
+        &#10003;
+    </div>
+    <h1 class="text-2xl font-extrabold text-slate-900">Thank you, {{ order.full_name }}!</h1>
+    <p class="mt-2 text-sm text-slate-600">
+        Your order <strong>#{{ order.id }}</strong> has been placed successfully and is currently 
+        <span class="inline-block px-2 py-0.5 rounded text-xs font-bold bg-amber-100 text-amber-800">{{ order.get_status_display }}</span>.
+    </p>
+
+    <div class="mt-6 rounded-xl bg-slate-50 border border-slate-200 p-5 text-left text-sm">
+        <p class="font-bold text-slate-900 mb-3">Order Details:</p>
+        <p class="text-xs text-slate-500 mb-2"><strong>Delivery to:</strong> {{ order.address }} | <strong>Phone:</strong> {{ order.phone }}</p>
+        <p class="text-xs text-slate-500 mb-4"><strong>Payment Method:</strong> {{ order.get_payment_method_display }}</p>
+
+        <p class="font-bold text-slate-900 mb-2">Items Ordered:</p>
+        <ul class="space-y-1.5 text-slate-700 divide-y divide-slate-200">
+            {% for item in order.items.all %}
+            <li class="flex justify-between pt-1.5">
+                <span>{{ item.quantity }}x {{ item.product.name }}</span>
+                <span class="font-semibold text-slate-900">${{ item.subtotal }}</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="mt-4 pt-3 border-t border-slate-300 flex justify-between font-extrabold text-slate-900 text-base">
+            <span>Total Amount:</span>
+            <span>${{ order.total_cost }}</span>
+        </div>
+    </div>
+
+    <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="{% url 'ecommerce:product_list' %}"
+           class="inline-block rounded-lg bg-indigo-600 px-6 py-2.5 text-sm font-bold text-white hover:bg-indigo-700 transition-colors shadow">
+            Continue Shopping
+        </a>
+    </div>
+</div>
+{% endblock %}

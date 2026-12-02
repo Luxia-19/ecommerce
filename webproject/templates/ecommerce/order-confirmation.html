@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Order Confirmed — EduCraft Supplies{% endblock %}
+
+{% block content %}
+<div style="padding: 40px 20px; max-width: 800px; margin: 0 auto;" id="orderReceiptView">
+  <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-md);">
+    <div style="text-align: center; margin-bottom: 28px;">
+      <div style="font-size: 3.5rem; margin-bottom: 8px;">🎉</div>
+      <h1 style="font-size: 2rem; font-weight: 800; color: var(--success);">Order Placed Successfully!</h1>
+      <p class="text-muted">Thank you, {{ order.full_name }}! Your school materials are being packed by our warehouse staff.</p>
+    </div>
+
+    <div style="background: var(--bg-subtle); padding: 20px; border-radius: var(--radius-md); margin-bottom: 28px;">
+      <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+        <div>
+          <div class="text-xs text-muted uppercase">Order Reference</div>
+          <div class="font-bold" style="font-size: 1.15rem; color: var(--primary);">#ORD-{{ order.id|stringformat:"05d" }}</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted uppercase">Status</div>
+          <div class="font-semibold" style="color: var(--warning);">{{ order.get_status_display }}</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted uppercase">Customer Name</div>
+          <div class="font-semibold">{{ order.full_name }}</div>
+        </div>
+        <div>
+          <div class="text-xs text-muted uppercase">Payment Mode</div>
+          <div class="font-semibold">{{ order.get_payment_method_display }}</div>
+        </div>
+      </div>
+      <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+        <div class="text-xs text-muted uppercase">Shipping Destination</div>
+        <div class="font-semibold">{{ order.address }} (Tel: {{ order.phone }})</div>
+      </div>
+    </div>
+
+    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Ordered Stationery Items</h3>
+    <table class="cart-table" style="margin-bottom: 24px;">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Unit Price</th>
+          <th class="text-right">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in order.items.all %}
+        <tr>
+          <td>{{ item.product.name }}</td>
+          <td>{{ item.quantity }}</td>
+          <td>${{ item.price }}</td>
+          <td class="text-right" style="font-weight: 700;">${{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <div class="flex justify-between items-center" style="padding: 16px; background: #f8fafc; border-radius: 8px; margin-bottom: 28px;">
+      <span class="font-bold">Total Paid / Due:</span>
+      <span class="font-bold" style="font-size: 1.35rem; color: var(--secondary);">${{ order.total_cost }}</span>
+    </div>
+
+    <div class="flex justify-between items-center">
+      <a href="{% url 'ecommerce:product_list' %}" class="btn btn-outline">&larr; Continue Shopping</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ product.name }} — EduCraft Supplies{% endblock %}
+
+{% block extra_css %}
+<style>
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    margin: 28px 0 48px;
+    align-items: start;
+  }
+  @media (max-width: 840px) { .detail-grid { grid-template-columns: 1fr; } }
+  .detail-image-box {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    height: 380px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .detail-specs-box {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-sm);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="productDetailView">
+  <div style="padding: 16px 0 8px;">
+    <a href="{% url 'ecommerce:product_list' %}" class="btn btn-outline btn-sm">&larr; Back to Catalog</a>
+  </div>
+
+  <div class="detail-grid">
+    <div class="detail-image-box">
+      <span class="badge-stock {% if product.is_in_stock %}badge-in-stock{% else %}badge-out-of-stock{% endif %}" style="position: absolute; top: 20px; right: 20px; font-size: 0.85rem; padding: 6px 12px;">
+        {% if product.is_in_stock %}In Stock ({{ product.stock }}){% else %}Out of Stock{% endif %}
+      </span>
+      {% if product.image %}
+      <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 280px; object-fit: contain;">
+      {% else %}
+      <div style="font-size: 7rem; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));">📦</div>
+      {% endif %}
+    </div>
+
+    <div class="detail-specs-box">
+      <div class="flex justify-between items-center" style="margin-bottom: 8px;">
+        <span class="product-category-tag">{{ product.category.name }}</span>
+        <span class="text-xs text-muted">SKU: <code>EDU-{{ product.id|stringformat:"03d" }}</code></span>
+      </div>
+
+      <h1 style="font-size: 1.85rem; font-weight: 800; line-height: 1.25; margin-bottom: 12px;">{{ product.name }}</h1>
+
+      <div class="flex items-center gap-4" style="margin-bottom: 16px;">
+        <div style="font-size: 2rem; font-weight: 800; color: var(--secondary);">${{ product.price }}</div>
+        {% if product.is_in_stock %}
+        <div class="text-sm font-semibold" style="color: var(--success);">✓ In Stock: {{ product.stock }} units ready to pack</div>
+        {% else %}
+        <div class="text-sm font-semibold" style="color: var(--danger);">✕ Currently unavailable</div>
+        {% endif %}
+      </div>
+
+      <p class="text-muted" style="margin-bottom: 24px; line-height: 1.6;">
+        {{ product.description|default:"High quality classroom and student essentials crafted for long durability and everyday academic performance."|linebreaks }}
+      </p>
+
+      {% if product.is_in_stock %}
+      <form action="{% url 'ecommerce:cart_add' product.id %}" method="post">
+        {% csrf_token %}
+        <div style="background: var(--bg-subtle); padding: 20px; border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <div class="flex items-center gap-4">
+            <div>
+              <label class="form-label text-xs">Quantity:</label>
+              <input type="number" name="quantity" class="form-control" value="1" min="1" max="{{ product.stock }}" style="width: 80px; text-align: center; font-weight: bold;">
+            </div>
+            <div style="flex: 1; padding-top: 18px;">
+              <button type="submit" class="btn btn-primary btn-block btn-lg">🛒 Add to Shopping Cart</button>
+            </div>
+          </div>
+        </div>
+      </form>
+      {% else %}
+      <div style="background: #f1f5f9; padding: 18px; border-radius: 8px; text-align: center; color: #64748b; font-weight: 600;">
+        This item is currently sold out. Please check back soon or browse other items.
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

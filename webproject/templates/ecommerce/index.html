@@ -1,0 +1,159 @@
+{% extends 'base.html' %}
+
+{% block title %}EduCraft Supplies — Raw Materials &amp; School Essentials{% endblock %}
+
+{% block extra_css %}
+<style>
+  .hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #ffffff;
+    padding: 56px 40px;
+    border-radius: var(--radius-lg);
+    margin: 28px 0 36px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fde68a;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .hero-banner h1 {
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .hero-banner p {
+    font-size: 1.05rem;
+    color: #cbd5e1;
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .perks-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .perk-item {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    padding: 16px 20px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: var(--shadow-sm);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="hero-banner">
+  <span class="hero-tag">🎒 2026 Academic Season &amp; Classroom Supplies</span>
+  <h1>Essential School Supplies &amp; Raw Craft Materials</h1>
+  <p>
+    Stock your classroom, drafting desk, or study space. Browse 24 verified stationery items with live stock tracking.
+  </p>
+  <div class="hero-actions">
+    <a href="{% url 'ecommerce:product_list' %}" class="btn btn-primary btn-lg">Browse All Supplies</a>
+    <a href="{% url 'ecommerce:cart_detail' %}" class="btn btn-outline btn-lg" style="color: #fff; border-color: rgba(255,255,255,0.4);">
+      View Shopping Cart
+    </a>
+  </div>
+</section>
+
+<!-- Value Perks Row -->
+<section class="perks-bar">
+  <div class="perk-item">
+    <div style="font-size: 1.8rem;">📦</div>
+    <div>
+      <div class="font-bold text-sm">Free Delivery Over $35</div>
+      <div class="text-xs text-muted">Direct to school or home</div>
+    </div>
+  </div>
+  <div class="perk-item">
+    <div style="font-size: 1.8rem;">⚡</div>
+    <div>
+      <div class="font-bold text-sm">Live Stock Verification</div>
+      <div class="text-xs text-muted">Atomic transaction control</div>
+    </div>
+  </div>
+  <div class="perk-item">
+    <div style="font-size: 1.8rem;">🏫</div>
+    <div>
+      <div class="font-bold text-sm">Classroom AP Certified</div>
+      <div class="text-xs text-muted">Non-toxic and child safe</div>
+    </div>
+  </div>
+</section>
+
+<!-- Search & Category Filters -->
+<section style="margin-bottom: 24px;">
+  <div class="flex justify-between items-center" style="margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+    <div>
+      <h2 style="font-size: 1.5rem; font-weight: 800;">Featured School Materials</h2>
+      <p class="text-sm text-muted">Filter by stationery category or search by item name.</p>
+    </div>
+    <div style="width: 100%; max-width: 320px;">
+      <form action="{% url 'ecommerce:product_list' %}" method="get">
+        <input type="text" name="q" class="form-control" placeholder="🔍 Search pencils, pens, paper...">
+      </form>
+    </div>
+  </div>
+
+  <div class="category-filter-row">
+    <a href="{% url 'ecommerce:product_list' %}" class="category-pill active">All Items</a>
+    <a href="{% url 'ecommerce:product_list_by_category' 'writing-instruments' %}" class="category-pill">✏️ Writing</a>
+    <a href="{% url 'ecommerce:product_list_by_category' 'paper-notebooks' %}" class="category-pill">📓 Paper</a>
+    <a href="{% url 'ecommerce:product_list_by_category' 'art-drawing' %}" class="category-pill">🎨 Art</a>
+    <a href="{% url 'ecommerce:product_list_by_category' 'desk-tools-fasteners' %}" class="category-pill">✂️ Tools</a>
+    <a href="{% url 'ecommerce:product_list_by_category' 'geometry-measurement' %}" class="category-pill">📐 Geometry</a>
+  </div>
+</section>
+
+<!-- Featured Product Cards Grid (Populated directly from Django models & app.js) -->
+<section style="margin-bottom: 48px;">
+  <div class="product-grid" id="catalogGrid">
+    {% for product in featured_products %}
+    <div class="product-card">
+      <div class="product-card-image">
+        <span class="badge-stock {% if product.is_in_stock %}badge-in-stock{% else %}badge-out-of-stock{% endif %}">
+          {% if product.is_in_stock %}In Stock{% else %}Sold Out{% endif %}
+        </span>
+        <div style="font-size: 4rem;">📦</div>
+      </div>
+      <div class="product-card-body">
+        <span class="product-category-tag">{{ product.category.name }}</span>
+        <h3 class="product-card-title">
+          <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
+        </h3>
+        <p class="product-card-desc">{{ product.description|truncatewords:14 }}</p>
+        <div class="product-card-footer">
+          <div class="product-price">${{ product.price }}</div>
+          {% if product.is_in_stock %}
+          <form action="{% url 'ecommerce:cart_add' product.id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-primary btn-sm">🛒 Add</button>
+          </form>
+          {% else %}
+          <button disabled class="btn btn-sm" style="background: #cbd5e1; color: #64748b; cursor: not-allowed;">Sold Out</button>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

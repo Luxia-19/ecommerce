@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmed — EduCraft Supplies</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Global Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">✏️</span>
+        <span>EduCraft</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link ">Home</a></li>
+        <li><a href="products.html" class="nav-link ">All Products</a></li>
+        <li><a href="order.html" class="nav-link ">Cart</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="order.html" class="cart-button" title="View Shopping Cart">
+          <span>🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Staff Portal Access -->
+        <a href="admin-dashboard.html" class="staff-pill" title="Staff & Admin Portal">
+          <span class="staff-dot"></span>
+          <span>Staff Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 48px 20px; max-width: 800px;" id="orderReceiptView">
+    <div style="background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-md);">
+      <div style="text-align: center; margin-bottom: 28px;">
+        <div style="font-size: 3.5rem; margin-bottom: 8px;">🎉</div>
+        <h1 style="font-size: 2rem; font-weight: 800; color: var(--success);">Order Placed Successfully!</h1>
+        <p class="text-muted">Thank you for ordering with EduCraft. Your materials are being prepared.</p>
+      </div>
+
+      <div style="background: var(--bg-subtle); padding: 20px; border-radius: var(--radius-md); margin-bottom: 28px;">
+        <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <div class="text-xs text-muted uppercase">Order Tracking ID</div>
+            <div class="font-bold" style="font-size: 1.15rem; color: var(--primary);" id="confOrderId">#ORD-00000</div>
+          </div>
+          <div>
+            <div class="text-xs text-muted uppercase">Placement Date & Time</div>
+            <div class="font-semibold" id="confOrderDate">2026-11-17 00:00</div>
+          </div>
+          <div>
+            <div class="text-xs text-muted uppercase">Customer Name</div>
+            <div class="font-semibold" id="confCustName">-</div>
+          </div>
+          <div>
+            <div class="text-xs text-muted uppercase">Payment Mode</div>
+            <div class="font-semibold" id="confPayment">-</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);">
+          <div class="text-xs text-muted uppercase">Shipping Destination</div>
+          <div class="font-semibold" id="confCustAddress">-</div>
+          <div class="text-xs text-muted" id="confCustContact">-</div>
+        </div>
+      </div>
+
+      <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 12px;">Ordered Stationery Items</h3>
+      <table class="cart-table" style="margin-bottom: 24px;">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Unit Price</th>
+            <th class="text-right">Total</th>
+          </tr>
+        </thead>
+        <tbody id="confItemsList">
+          <!-- Loaded by app.js -->
+        </tbody>
+      </table>
+
+      <div class="flex justify-between items-center" style="padding: 16px; background: #f8fafc; border-radius: 8px; margin-bottom: 28px;">
+        <span class="font-bold">Total Charged:</span>
+        <span class="font-bold" style="font-size: 1.35rem; color: var(--secondary);" id="confTotal">$0.00</span>
+      </div>
+
+      <div class="flex justify-between items-center flex-wrap gap-3">
+        <a href="products.html" class="btn btn-outline">← Back to Storefront</a>
+        <a href="admin-orders.html" class="btn btn-secondary">
+          Track in Staff Portal →
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="color: #fff; margin-bottom: 12px;">
+            <span class="brand-icon">✏️</span>
+            <span>EduCraft Supplies</span>
+          </div>
+          <p class="text-sm" style="color: #94a3b8; max-width: 320px;">
+            Premium raw educational materials, stationery, paper products, and classroom essentials designed for students, teachers, and creators.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All 24 School Items</a></li>
+            <li><a href="order.html">Shopping Cart</a></li>
+            <li><a href="checkout.html">Direct Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=writing">Writing & Pencils</a></li>
+            <li><a href="products.html?category=paper">Paper & Notebooks</a></li>
+            <li><a href="products.html?category=art">Art & Drawing</a></li>
+            <li><a href="products.html?category=tools">Desk Tools</a></li>
+            <li><a href="products.html?category=geometry">Math & Geometry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Staff Admin</h4>
+          <ul class="footer-links">
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            <li><a href="admin-inventory.html">Stock & Price Editor</a></li>
+            <li><a href="admin-orders.html">Order State Machine</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EduCraft Supplies Storefront. Built for Django E-Commerce Architecture.</span>
+        <span>Local Stock Concurrency & Atomic Cart Session Enabled</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

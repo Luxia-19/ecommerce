@@ -1,0 +1,52 @@
+{% extends 'staff/staff_base.html' %}
+
+{% block title %}Warehouse Stock &amp; Price Editor{% endblock %}
+
+{% block staff_content %}
+<div class="plain-panel">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div>
+      <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0;">Warehouse Inventory Levels</h2>
+      <p style="color: #64748b; font-size: 0.82rem; margin: 2px 0 0;">
+        Current stock and catalog pricing. When units reach 0, storefront automatically marks item as Out of Stock.
+      </p>
+    </div>
+  </div>
+
+  <table class="cart-table" id="adminInventoryTable" style="font-size: 0.875rem;">
+    <thead>
+      <tr style="background: #f8fafc;">
+        <th>SKU</th>
+        <th>Item Title</th>
+        <th>Category</th>
+        <th>Price ($)</th>
+        <th>Units in Stock</th>
+        <th>Status Badge</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for product in products %}
+      <tr>
+        <td><code>EDU-{{ product.id|stringformat:"03d" }}</code></td>
+        <td style="font-weight: 600;">{{ product.name }}</td>
+        <td>{{ product.category.name }}</td>
+        <td style="font-weight: 700;">${{ product.price }}</td>
+        <td style="font-weight: 700;">{{ product.stock }}</td>
+        <td>
+          <span style="display: inline-block; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.75rem;
+            {% if product.is_in_stock %}background: #dcfce7; color: #15803d;{% else %}background: #fee2e2; color: #b91c1c;{% endif %}">
+            {% if product.is_in_stock %}Active In Stock{% else %}Sold Out{% endif %}
+          </span>
+        </td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="6" style="text-align: center; padding: 32px; color: #64748b;">
+          No inventory products recorded.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

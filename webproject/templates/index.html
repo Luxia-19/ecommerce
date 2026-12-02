@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EduCraft Supplies — Raw Materials & School Essentials</title>
+  
+  <!-- External CSS -->
+  <!-- In Django: <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Internal CSS: Hero & Category Banner -->
+  <style>
+    .hero-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 56px 40px;
+      border-radius: var(--radius-lg);
+      margin: 28px 0 36px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      color: #fde68a;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .hero-banner h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .hero-banner p {
+      font-size: 1.05rem;
+      color: #cbd5e1;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .perks-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+    .perk-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .perk-icon {
+      font-size: 1.8rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Global Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">✏️</span>
+        <span>EduCraft</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="products.html" class="nav-link ">All Products</a></li>
+        <li><a href="order.html" class="nav-link ">Cart</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="order.html" class="cart-button" title="View Shopping Cart">
+          <span>🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Staff Portal Access -->
+        <a href="admin-dashboard.html" class="staff-pill" title="Staff & Admin Portal">
+          <span class="staff-dot"></span>
+          <span>Staff Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Announcement -->
+    <section class="hero-banner">
+      <span class="hero-tag">🎒 2026 Academic Season & Classroom Supply</span>
+      <h1>Essential School Supplies & Raw Craft Materials</h1>
+      <p>
+        Stock your classroom, drafting desk, or study space. Over 20+ verified stationery items, precision pencils, notebooks, and drafting tools with live inventory tracking.
+      </p>
+      <div class="hero-actions">
+        <a href="products.html" class="btn btn-primary btn-lg">Browse All 24 Items</a>
+        <a href="order.html" class="btn btn-outline btn-lg" style="color: #fff; border-color: rgba(255,255,255,0.4);">
+          View Shopping Cart
+        </a>
+      </div>
+    </section>
+
+    <!-- Value Perks Row -->
+    <section class="perks-bar">
+      <div class="perk-item">
+        <div class="perk-icon">📦</div>
+        <div>
+          <div class="font-bold text-sm">Free Delivery Over $35</div>
+          <div class="text-xs text-muted">Direct to school or home</div>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">⚡</div>
+        <div>
+          <div class="font-bold text-sm">Live Stock Verification</div>
+          <div class="text-xs text-muted">Atomic concurrency control</div>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">🏫</div>
+        <div>
+          <div class="font-bold text-sm">Classroom AP Certified</div>
+          <div class="text-xs text-muted">Non-toxic & child-safe</div>
+        </div>
+      </div>
+      <div class="perk-item">
+        <div class="perk-icon">🛠️</div>
+        <div>
+          <div class="font-bold text-sm">Staff Fulfillment Portal</div>
+          <div class="text-xs text-muted">Real-time status pipeline</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Filters & Search Controls -->
+    <section style="margin-bottom: 24px;">
+      <div class="flex justify-between items-center" style="margin-bottom: 16px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2 style="font-size: 1.5rem; font-weight: 800;">Featured School Materials</h2>
+          <p class="text-sm text-muted">Click any category to filter items or use search below.</p>
+        </div>
+
+        <div style="width: 100%; max-width: 340px;">
+          <input type="text" id="searchInput" class="form-control" placeholder="🔍 Search pencils, pens, paper...">
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-filter-row">
+        <button class="category-pill active" data-category="all">All Items (24)</button>
+        <button class="category-pill" data-category="writing">✏️ Writing & Pencils</button>
+        <button class="category-pill" data-category="paper">📓 Paper & Notebooks</button>
+        <button class="category-pill" data-category="art">🎨 Art & Drawing</button>
+        <button class="category-pill" data-category="tools">✂️ Desk Tools</button>
+        <button class="category-pill" data-category="geometry">📐 Math & Geometry</button>
+      </div>
+    </section>
+
+    <!-- Product Grid (Dynamic Interactive Client + Django Loop Fallback) -->
+    <section>
+      <!-- In Django:
+        {% for product in products %}
+          ... renders card ...
+        {% empty %}
+          <p>No products available.</p>
+        {% endfor %}
+      -->
+      <div class="product-grid" id="catalogGrid">
+        <!-- Rendered dynamically by app.js with live stock and Add-To-Cart logic -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="color: #fff; margin-bottom: 12px;">
+            <span class="brand-icon">✏️</span>
+            <span>EduCraft Supplies</span>
+          </div>
+          <p class="text-sm" style="color: #94a3b8; max-width: 320px;">
+            Premium raw educational materials, stationery, paper products, and classroom essentials designed for students, teachers, and creators.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All 24 School Items</a></li>
+            <li><a href="order.html">Shopping Cart</a></li>
+            <li><a href="checkout.html">Direct Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=writing">Writing & Pencils</a></li>
+            <li><a href="products.html?category=paper">Paper & Notebooks</a></li>
+            <li><a href="products.html?category=art">Art & Drawing</a></li>
+            <li><a href="products.html?category=tools">Desk Tools</a></li>
+            <li><a href="products.html?category=geometry">Math & Geometry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Staff Admin</h4>
+          <ul class="footer-links">
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            <li><a href="admin-inventory.html">Stock & Price Editor</a></li>
+            <li><a href="admin-orders.html">Order State Machine</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EduCraft Supplies Storefront. Built for Django E-Commerce Architecture.</span>
+        <span>Local Stock Concurrency & Atomic Cart Session Enabled</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- External JavaScript Engine -->
+  <!-- In Django: <script src="{% static 'js/app.js' %}"></script> -->
+  <script src="app.js"></script>
+</body>
+</html>

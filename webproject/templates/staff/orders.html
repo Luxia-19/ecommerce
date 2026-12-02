@@ -1,0 +1,61 @@
+{% extends 'staff/staff_base.html' %}
+
+{% block title %}Order Fulfillment Pipeline{% endblock %}
+
+{% block staff_content %}
+<div class="plain-panel">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+    <div>
+      <h2 style="font-size: 1.25rem; font-weight: 800; margin: 0;">Order Processing Queue</h2>
+      <p style="color: #64748b; font-size: 0.82rem; margin: 2px 0 0;">
+        Fulfill customer orders: Pending &rarr; Paid &rarr; Shipped &rarr; Delivered.
+      </p>
+    </div>
+  </div>
+
+  <table class="cart-table" id="adminOrdersTable" style="font-size: 0.875rem;">
+    <thead>
+      <tr style="background: #f8fafc;">
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Items Count</th>
+        <th>Total ($)</th>
+        <th>Payment</th>
+        <th>Status Machine</th>
+        <th>Timestamp</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for order in orders %}
+      <tr>
+        <td style="font-weight: 700;">#ORD-{{ order.id|stringformat:"05d" }}</td>
+        <td>
+          <div style="font-weight: 600;">{{ order.full_name }}</div>
+          <div style="font-size: 0.75rem; color: #64748b;">{{ order.phone }}</div>
+        </td>
+        <td>{{ order.items.count }} items</td>
+        <td style="font-weight: 700;">${{ order.total_cost }}</td>
+        <td><span class="badge" style="background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.75rem;">{{ order.get_payment_method_display }}</span></td>
+        <td>
+          <span style="display: inline-block; padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 0.75rem;
+            {% if order.status == 'PENDING' %}background: #fef3c7; color: #b45309;
+            {% elif order.status == 'PAID' %}background: #e0f2fe; color: #0369a1;
+            {% elif order.status == 'SHIPPED' %}background: #f3e8ff; color: #6b21a8;
+            {% elif order.status == 'DELIVERED' %}background: #dcfce7; color: #15803d;
+            {% else %}background: #fee2e2; color: #b91c1c;{% endif %}">
+            {{ order.get_status_display }}
+          </span>
+        </td>
+        <td style="color: #64748b; font-size: 0.8rem;">{{ order.created_at|date:"Y-m-d H:i" }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="7" style="text-align: center; padding: 32px; color: #64748b;">
+          No customer orders in queue.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

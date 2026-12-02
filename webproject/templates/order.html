@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart — EduCraft Supplies</title>
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Global Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-row">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-icon">✏️</span>
+        <span>EduCraft</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link ">Home</a></li>
+        <li><a href="products.html" class="nav-link ">All Products</a></li>
+        <li><a href="order.html" class="nav-link active">Cart</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="order.html" class="cart-button" title="View Shopping Cart">
+          <span>🛒</span>
+          <span>Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </a>
+
+        <!-- Staff Portal Access -->
+        <a href="admin-dashboard.html" class="staff-pill" title="Staff & Admin Portal">
+          <span class="staff-dot"></span>
+          <span>Staff Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding-top: 32px; padding-bottom: 64px;">
+    <div style="margin-bottom: 24px;">
+      <h1 style="font-size: 2rem; font-weight: 800;">Your Shopping Cart</h1>
+      <p class="text-sm text-muted">Review selected stationery items before proceeding to checkout.</p>
+    </div>
+
+    <!-- Free Shipping Progress Notice -->
+    <div id="freeShippingNotice" style="background: var(--primary-light); border: 1px solid #bfdbfe; padding: 12px 20px; border-radius: var(--radius-md); margin-bottom: 24px; font-size: 0.9rem;">
+      Calculating shipping eligibility...
+    </div>
+
+    <!-- Empty State -->
+    <div id="cartEmptyState" style="display: none; text-align: center; padding: 60px 20px; background: #fff; border-radius: var(--radius-lg); border: 1px dashed var(--border);">
+      <div style="font-size: 3.5rem; margin-bottom: 12px;">🛒</div>
+      <h2>Your Cart is Empty</h2>
+      <p class="text-muted" style="margin-bottom: 24px;">You haven't added any school supplies or materials yet.</p>
+      <a href="products.html" class="btn btn-primary">Browse All 24 Products</a>
+    </div>
+
+    <!-- Cart Items Layout -->
+    <div class="cart-layout" id="cartContentWrapper">
+      <!-- Items Table -->
+      <div class="cart-table-card">
+        <table class="cart-table" id="cartItemsTable">
+          <thead>
+            <tr>
+              <th>Product Item</th>
+              <th>Unit Price</th>
+              <th>Quantity</th>
+              <th>Subtotal</th>
+              <th class="text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Populated dynamically by app.js -->
+          </tbody>
+        </table>
+
+        <div style="padding: 16px 20px; background: var(--bg-subtle); display: flex; justify-content: space-between; align-items: center;">
+          <a href="products.html" class="btn btn-outline btn-sm">← Continue Shopping</a>
+          <button class="btn btn-outline btn-sm" onclick="STORAGE.clearCart(); App.renderCart();" style="color: var(--danger); border-color: #fecaca;">
+            Clear Cart
+          </button>
+        </div>
+      </div>
+
+      <!-- Order Summary Card -->
+      <div class="summary-card">
+        <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 16px;">Order Summary</h3>
+        
+        <div class="summary-row">
+          <span>Items Subtotal:</span>
+          <span id="cartSubtotal" class="font-bold">$0.00</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Standard Delivery:</span>
+          <span id="cartShipping" class="font-bold">$4.99</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Estimated Sales Tax (8%):</span>
+          <span id="cartTax" class="font-bold">$0.00</span>
+        </div>
+
+        <div class="summary-row total-row">
+          <span>Estimated Total:</span>
+          <span id="cartGrandTotal">$0.00</span>
+        </div>
+
+        <div style="margin-top: 24px;">
+          <a href="checkout.html" class="btn btn-primary btn-block btn-lg">
+            Proceed to Checkout →
+          </a>
+        </div>
+
+        <div class="text-center text-xs text-muted" style="margin-top: 14px;">
+          🔒 Concurrency-safe atomic transaction checkout
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="color: #fff; margin-bottom: 12px;">
+            <span class="brand-icon">✏️</span>
+            <span>EduCraft Supplies</span>
+          </div>
+          <p class="text-sm" style="color: #94a3b8; max-width: 320px;">
+            Premium raw educational materials, stationery, paper products, and classroom essentials designed for students, teachers, and creators.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Storefront</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">All 24 School Items</a></li>
+            <li><a href="order.html">Shopping Cart</a></li>
+            <li><a href="checkout.html">Direct Checkout</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Categories</h4>
+          <ul class="footer-links">
+            <li><a href="products.html?category=writing">Writing & Pencils</a></li>
+            <li><a href="products.html?category=paper">Paper & Notebooks</a></li>
+            <li><a href="products.html?category=art">Art & Drawing</a></li>
+            <li><a href="products.html?category=tools">Desk Tools</a></li>
+            <li><a href="products.html?category=geometry">Math & Geometry</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Staff Admin</h4>
+          <ul class="footer-links">
+            <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
+            <li><a href="admin-inventory.html">Stock & Price Editor</a></li>
+            <li><a href="admin-orders.html">Order State Machine</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 EduCraft Supplies Storefront. Built for Django E-Commerce Architecture.</span>
+        <span>Local Stock Concurrency & Atomic Cart Session Enabled</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
