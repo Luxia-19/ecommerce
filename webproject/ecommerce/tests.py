@@ -124,3 +124,31 @@ class EcommerceFlowTests(TestCase):
         res = self.client.get(reverse("ecommerce:executive_dashboard"))
         self.assertEqual(res.status_code, 302)
         self.assertIn("admin/login", res.url)
+
+    def test_ajax_cart_add_updates_session_without_redirect(self):
+        """Adding an item via AJAX updates session cart and returns JSON count."""
+        res = self.client.post(
+            reverse("ecommerce:cart_add", args=[self.product.id]),
+            {"quantity": 1},
+            HTTP_X_REQUESTED_WITH="XMLHttpRequest",
+        )
+        self.assertEqual(res.status_code, 200)
+        data = res.json()
+        self.assertTrue(data["ok"])
+        self.assertEqual(data["cart_count"], 1)
+        self.assertEqual(self.client.session["cart"][str(self.product.id)]["quantity"], 1)
+
+    def test_non_ajax_cart_add_stays_on_referer_unless_override(self):
+        """Standard POST stays on referer page; override POST redirects to cart_detail."""
+        res = self.client.post(
+            reverse("ecommerce:cart_add", args=[self.product.id]),
+            {"quantity": 1},
+            HTTP_REFERER="http://testserver/products/",
+        )
+        self.assertRedirects(res, "http://testserver/products/", fetch_redirect_response=False)
+
+        res_override = self.client.post(
+            reverse("ecommerce:cart_add", args=[self.product.id]),
+            {"quantity": 2, "override": "True"},
+        )
+        self.assertRedirects(res_override, reverse("ecommerce:cart_detail"))

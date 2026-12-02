@@ -4,7 +4,9 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import user_passes_test
 from django.db import transaction
 from django.db.models import Q, Sum
+from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.views.decorators.http import require_POST
 
 from .cart import Cart
@@ -73,9 +75,13 @@ def cart_add(request, product_id):
     """Add a product or update quantity in the session cart."""
     cart = Cart(request)
     product = get_object_or_404(Product, id=product_id, is_active=True)
+    is_ajax = request.headers.get("X-Requested-With") == "XMLHttpRequest"
 
     if product.stock < 1:
-        messages.error(request, f"Sorry, {product.name} is currently out of stock.")
+        msg = f"Sorry, {product.name} is currently out of stock."
+        if is_ajax:
+            return JsonResponse({"ok": False, "message": msg}, status=400)
+        messages.error(request, msg)
         return redirect(product.get_absolute_url())
 
     try:
@@ -85,8 +91,23 @@ def cart_add(request, product_id):
 
     override = request.POST.get("override") == "True"
     cart.add(product=product, quantity=quantity, override_quantity=override)
-    messages.success(request, f"Updated {product.name} in your cart.")
-    return redirect("ecommerce:cart_detail")
+    msg = f"Updated {product.name} in your cart." if override else f"Added {product.name} to your cart."
+
+    if is_ajax:
+        return JsonResponse({
+            "ok": True,
+            "cart_count": len(cart),
+            "message": msg,
+        })
+
+    messages.success(request, msg)
+    if override:
+        return redirect("ecommerce:cart_detail")
+
+    referer = request.META.get("HTTP_REFERER")
+    if referer and url_has_allowed_host_and_scheme(referer, allowed_hosts={request.get_host()}):
+        return redirect(referer)
+    return redirect("ecommerce:product_list")
 
 
 @require_POST

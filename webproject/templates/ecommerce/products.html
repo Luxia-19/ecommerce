@@ -29,36 +29,39 @@
   {% endfor %}
 </div>
 
-<div class="product-grid" id="catalogGrid">
+<div class="product-grid">
   {% for product in products %}
   <div class="product-card">
-    <div class="product-card-image">
+    <div class="product-thumb-wrap">
       <span class="badge-stock {% if product.is_in_stock %}badge-in-stock{% else %}badge-out-of-stock{% endif %}">
         {% if product.is_in_stock %}In Stock ({{ product.stock }}){% else %}Sold Out{% endif %}
       </span>
       {% if product.image %}
       <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 140px; object-fit: contain;">
       {% else %}
-      <div style="font-size: 4rem;">📦</div>
+      <div class="product-emoji">📦</div>
       {% endif %}
     </div>
-    <div class="product-card-body">
+    <div class="product-body">
       <span class="product-category-tag">{{ product.category.name }}</span>
-      <h3 class="product-card-title">
+      <h3 class="product-title">
         <a href="{{ product.get_absolute_url }}">{{ product.name }}</a>
       </h3>
-      <p class="product-card-desc">{{ product.description|truncatewords:14 }}</p>
-      <div class="product-card-footer">
+      <p class="product-desc-snippet">{{ product.description|truncatewords:14 }}</p>
+      <div class="product-footer">
         <div class="product-price">${{ product.price }}</div>
-        {% if product.is_in_stock %}
-        <form action="{% url 'ecommerce:cart_add' product.id %}" method="post">
-          {% csrf_token %}
-          <input type="hidden" name="quantity" value="1">
-          <button type="submit" class="btn btn-primary btn-sm">🛒 Add</button>
-        </form>
-        {% else %}
-        <button disabled class="btn btn-sm" style="background: #cbd5e1; color: #64748b; cursor: not-allowed;">Sold Out</button>
-        {% endif %}
+        <div class="flex gap-2">
+          <a href="{{ product.get_absolute_url }}" class="btn btn-outline btn-sm">View</a>
+          {% if product.is_in_stock %}
+          <form action="{% url 'ecommerce:cart_add' product.id %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="quantity" value="1">
+            <button type="submit" class="btn btn-primary btn-sm">🛒 Add</button>
+          </form>
+          {% else %}
+          <button disabled class="btn btn-sm" style="background: #cbd5e1; color: #64748b; cursor: not-allowed;">Sold Out</button>
+          {% endif %}
+        </div>
       </div>
     </div>
   </div>
