@@ -113,6 +113,24 @@ class EcommerceFlowTests(TestCase):
         self.assertNotIn("staff-pill", content)
         self.assertNotIn("admin-dashboard", content)
 
+    def test_product_image_fallback_is_rendered_in_catalog_and_detail(self):
+        product = Product.objects.create(
+            category=self.category,
+            name="Cedar Wood HB Graphite Pencils",
+            slug="cedar-wood-hb-graphite-pencils-pack-of-12",
+            price=Decimal("3.49"),
+            stock=5,
+        )
+        image_url = "https://live.staticflickr.com/2388/2376598010_9543d6a12b_b.jpg"
+
+        catalog_response = self.client.get(reverse("ecommerce:product_list"))
+        detail_response = self.client.get(product.get_absolute_url())
+
+        self.assertContains(catalog_response, image_url)
+        self.assertContains(catalog_response, 'class="product-emoji" hidden')
+        self.assertContains(detail_response, image_url)
+        self.assertContains(detail_response, 'class="detail-emoji-large" hidden')
+
     def test_staff_portal_requires_staff_auth(self):
         """Unauthenticated users must be blocked from accessing staff operations."""
         res = self.client.get(reverse("ecommerce:staff_orders"))

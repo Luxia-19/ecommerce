@@ -28,11 +28,21 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      overflow: hidden;
     }
     .detail-emoji-large {
       font-size: 7.5rem;
       filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));
     }
+    .detail-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .detail-image-box .badge-stock { z-index: 2; }
     .detail-specs-box {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -95,6 +105,8 @@
           In Stock
         </span>
         <div id="detailEmoji" class="detail-emoji-large">✏️</div>
+        <img id="detailImage" class="detail-img" src="" alt="Product photo">
+        <!-- In Django: <img id="detailImage" class="detail-img" src="{{ product.image.url }}" alt="{{ product.name }}" style="display:block"> -->
       </div>
 
       <!-- Product Metadata & Purchase Box -->

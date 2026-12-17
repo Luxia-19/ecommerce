@@ -4,6 +4,21 @@ from django.db import models
 from django.urls import reverse
 
 
+PRODUCT_IMAGE_FALLBACKS = {
+    "cedar-wood-hb-graphite-pencils-pack-of-12": "https://live.staticflickr.com/2388/2376598010_9543d6a12b_b.jpg",  # Dvortygirl (CC BY-SA)
+    "retractable-ballpoint-pens-pack-of-10-black-blue": "https://live.staticflickr.com/6235/6254309223_442ef5fa4c_b.jpg",  # Emilio_13 (CC BY-SA)
+    "fine-point-05mm-quick-dry-gel-pens-set-of-6": "https://upload.wikimedia.org/wikipedia/commons/8/85/Gel_pen_versus_ballpoint_pen.jpg",  # Intellectualrunoff (CC BY-SA)
+    "mechanical-drafting-pencil-07mm-with-lead-refill": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Faber-Castell_Poly_mechanical_pencil.png",  # Netto-kun11 (CC BY-SA)
+    "college-ruled-hardcover-notebook-160-pages": "https://live.staticflickr.com/4003/4371740652_3444ccb980_b.jpg",  # simonov (CC BY-SA)
+    "pastel-color-sticky-notes-6-pads-x-100-sheets": "https://live.staticflickr.com/7434/13903379060_ab3d40064b_b.jpg",  # flazingo_photos (CC BY-SA)
+    "artist-grade-soft-core-colored-pencils-set-of-36": "https://live.staticflickr.com/4043/4268864706_a9387f7ba2_b.jpg",  # Horia Varlan (CC BY)
+    "kneaded-art-eraser-vinyl-eraser-combo": "https://live.staticflickr.com/3201/3005650135_1aa4822f2a_b.jpg",  # shawncampbell (CC BY)
+    "heavy-duty-desktop-stapler-with-1000-staples": "https://live.staticflickr.com/1392/898329449_8188879dca_b.jpg",  # Afroswede (CC BY-SA)
+    "ergonomic-8-inch-titanium-crafting-scissors": "https://live.staticflickr.com/2597/3708293822_70be41ce99_b.jpg",  # James Bowe (CC BY)
+    "stainless-steel-precision-compass-protractor-set": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA2L2pvYjk0Ny0xMDEteC5qcGc.jpg",  # Rawpixel (CC0)
+}
+
+
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True)
     slug = models.SlugField(max_length=120, unique=True)
@@ -48,6 +63,12 @@ class Product(models.Model):
     @property
     def is_in_stock(self):
         return self.stock > 0
+
+    @property
+    def display_image_url(self):
+        if self.image:
+            return self.image.url
+        return PRODUCT_IMAGE_FALLBACKS.get(self.slug, "")
 
     def get_absolute_url(self):
         return reverse("ecommerce:product_detail", args=[self.slug])

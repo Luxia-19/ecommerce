@@ -36,10 +36,9 @@
       <span class="badge-stock {% if product.is_in_stock %}badge-in-stock{% else %}badge-out-of-stock{% endif %}">
         {% if product.is_in_stock %}In Stock ({{ product.stock }}){% else %}Sold Out{% endif %}
       </span>
-      {% if product.image %}
-      <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 140px; object-fit: contain;">
-      {% else %}
-      <div class="product-emoji">📦</div>
+      <div class="product-emoji" {% if product.display_image_url %}hidden{% endif %}>📦</div>
+      {% if product.display_image_url %}
+      <img class="product-img" src="{{ product.display_image_url }}" alt="{{ product.name }}" loading="lazy" onerror="this.previousElementSibling.hidden = false; this.remove()">
       {% endif %}
     </div>
     <div class="product-body">

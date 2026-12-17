@@ -298,6 +298,47 @@ const INITIAL_PRODUCTS = [
   }
 ];
 
+// =============================================================================
+// PRODUCT PHOTOS (real images, matched by SKU)
+// Free-licence photos (Flickr / Wikimedia / Rawpixel via Openverse).
+// Products without an entry keep showing their emoji.
+// =============================================================================
+const PRODUCT_IMAGES = {
+  "SCH-WRI-001": "https://live.staticflickr.com/2388/2376598010_9543d6a12b_b.jpg",   // Dvortygirl (CC BY-SA)
+  "SCH-WRI-002": "https://live.staticflickr.com/6235/6254309223_442ef5fa4c_b.jpg",   // Emilio_13 (CC BY-SA)
+  "SCH-WRI-003": "https://upload.wikimedia.org/wikipedia/commons/8/85/Gel_pen_versus_ballpoint_pen.jpg", // Intellectualrunoff (CC BY-SA)
+  "SCH-WRI-004": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Faber-Castell_Poly_mechanical_pencil.png", // Netto-kun11 (CC BY-SA)
+  "SCH-WRI-005": "https://live.staticflickr.com/3701/12541184863_54e96b9cda_b.jpg",  // alicegop (CC BY)
+  "SCH-WRI-006": "https://live.staticflickr.com/7201/6943896489_c58e3612ec_b.jpg",   // rmhowie (CC BY-SA)
+  "SCH-PAP-001": "https://live.staticflickr.com/4003/4371740652_3444ccb980_b.jpg",   // simonov (CC BY-SA)
+  "SCH-PAP-002": "https://live.staticflickr.com/54/107326142_590ed83e22_b.jpg",      // Hey Paul (CC BY)
+  "SCH-PAP-003": "https://live.staticflickr.com/1451/26236921882_526d181a84.jpg",    // FreePhoto.cc (CC0)
+  "SCH-PAP-004": "https://live.staticflickr.com/7434/13903379060_ab3d40064b_b.jpg",  // flazingo_photos (CC BY-SA)
+  "SCH-PAP-006": "https://live.staticflickr.com/5018/5723481678_04d9882255_b.jpg",   // Rameshng (CC BY-SA)
+  "SCH-ART-001": "https://live.staticflickr.com/5255/5418401602_b78817bab2_b.jpg",   // photosteve101 (CC BY)
+  "SCH-ART-002": "https://live.staticflickr.com/4043/4268864706_a9387f7ba2_b.jpg",   // Horia Varlan (CC BY)
+  "SCH-ART-003": "https://live.staticflickr.com/3201/3005650135_1aa4822f2a_b.jpg",   // shawncampbell (CC BY)
+  "SCH-ART-004": "https://live.staticflickr.com/1458/24325659405_0c1012ae8c_b.jpg",  // pixellaphoto (CC0)
+  "SCH-ART-005": "https://live.staticflickr.com/48/154776197_8aa19464d7_b.jpg",      // malias (CC BY)
+  "SCH-ART-006": "https://live.staticflickr.com/136/404298099_c60259d30a_b.jpg",     // chrismetcalfTV (CC BY)
+  "SCH-TLS-001": "https://live.staticflickr.com/7233/7172380814_ba1ee2066e.jpg",     // Rubber Dragon (CC BY-SA)
+  "SCH-TLS-003": "https://live.staticflickr.com/2597/3708293822_70be41ce99_b.jpg",   // James Bowe (CC BY)
+  "SCH-TLS-004": "https://live.staticflickr.com/7836/46244472364_f599516905_b.jpg",  // carbsrule (Public Domain)
+  "SCH-TLS-005": "https://live.staticflickr.com/1392/898329449_8188879dca_b.jpg",    // Afroswede (CC BY)
+  "SCH-TLS-006": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA2L2pvYjk0Ny0xMDEteC5qcGc.jpg" // Rawpixel (CC0)
+  // SCH-PAP-005 (sketchpad) and SCH-TLS-002 (hole punch): no good free photo found, emoji is used
+};
+
+// Returns the image URL for a product: its own `image` field first, then the SKU map
+function getProductImage(p) {
+  return p.image || PRODUCT_IMAGES[p.sku] || "";
+}
+
+// Makes product names safe to put inside alt=""
+function escapeAttr(str) {
+  return String(str).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+}
+
 // Initial seeded orders for staff management testing
 const INITIAL_ORDERS = [
   {
@@ -788,10 +829,16 @@ const App = {
 
         return `
           <div class="product-card" data-id="${p.id}">
-            <div class="product-thumb-wrap">
+            <a href="product-detail.html?id=${p.id}" class="product-thumb-wrap">
               ${stockBadge}
               <div class="product-emoji">${p.emoji}</div>
-            </div>
+              ${getProductImage(p) ? `
+                <img class="product-img"
+                     src="${getProductImage(p)}"
+                     alt="${escapeAttr(p.name)}"
+                     loading="lazy"
+                     onerror="this.remove()">` : ""}
+            </a>
             <div class="product-body">
               <span class="product-category-tag">${p.categoryName}</span>
               <h3 class="product-title">
@@ -882,6 +929,16 @@ const App = {
     document.getElementById("detailCategory").textContent = product.categoryName;
     document.getElementById("detailPrice").textContent = `$${product.price.toFixed(2)}`;
     document.getElementById("detailEmoji").textContent = product.emoji;
+
+    const detailImg = document.getElementById("detailImage");
+    const imgUrl = getProductImage(product);
+    if (detailImg && imgUrl) {
+      detailImg.src = imgUrl;
+      detailImg.alt = product.name;
+      detailImg.style.display = "block";
+      detailImg.onerror = () => { detailImg.style.display = "none"; };
+    }
+
     document.getElementById("detailDesc").textContent = product.description;
 
     const stockBadge = document.getElementById("detailStockBadge");

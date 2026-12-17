@@ -21,6 +21,19 @@
     align-items: center;
     justify-content: center;
     position: relative;
+    overflow: hidden;
+  }
+  .detail-emoji-large {
+    font-size: 7rem;
+    filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));
+  }
+  .detail-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .detail-specs-box {
     background: var(--bg-card);
@@ -43,10 +56,9 @@
       <span class="badge-stock {% if product.is_in_stock %}badge-in-stock{% else %}badge-out-of-stock{% endif %}" style="position: absolute; top: 20px; right: 20px; font-size: 0.85rem; padding: 6px 12px;">
         {% if product.is_in_stock %}In Stock ({{ product.stock }}){% else %}Out of Stock{% endif %}
       </span>
-      {% if product.image %}
-      <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 280px; object-fit: contain;">
-      {% else %}
-      <div style="font-size: 7rem; filter: drop-shadow(0 8px 12px rgba(0,0,0,0.12));">📦</div>
+      <div class="detail-emoji-large" {% if product.display_image_url %}hidden{% endif %}>📦</div>
+      {% if product.display_image_url %}
+      <img class="detail-img" src="{{ product.display_image_url }}" alt="{{ product.name }}" onerror="this.previousElementSibling.hidden = false; this.remove()">
       {% endif %}
     </div>
 
